@@ -159,6 +159,8 @@ def preprocess_image(headers, file_path, file_name, max_size=400 * 1024, max_dim
 
                 # Update metadata with new dimensions
                 headers_copy['x-resized-dimensions'] = f"{new_width}x{new_height}"
+            else:
+                img_resized = img
             with BytesIO() as buffer:
                 img_resized.save(buffer, format=img_format)
                 buffer.seek(0)
@@ -174,6 +176,7 @@ def preprocess_image(headers, file_path, file_name, max_size=400 * 1024, max_dim
             return result_json, headers_copy
 
     except Exception as e:
+        logger.error(f"caught error in preprocessing: {e}")
         return {'error': str(e)}, None
 
 
