@@ -23,7 +23,6 @@ if __name__ == '__main__':
     blur = 'True'
     colors = 'True'
     face_recognition = 'True'
-    feature_extraction = 'True'
     image_classification = 'True'
     image_comparison = 'True'
     permitted_file_types = [
@@ -47,7 +46,7 @@ if __name__ == '__main__':
                 blur,
                 colors,
                 face_recognition,
-                feature_extraction,
+                # feature_extraction,
                 image_classification,
                 image_comparison,
                 None,

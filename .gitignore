@@ -1,10 +1,5 @@
 # test photo sets
-mediumTestSet/
-notThatSmallTestSet/
-smallTestSet/
-testPhotoSet/
-unused_test_photos/
-yearbookTestSet/
+testSets/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

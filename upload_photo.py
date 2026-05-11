@@ -31,7 +31,7 @@ def upload_photo(
         blur: bool,
         colors: bool,
         face_recognition: bool,
-        feature_extraction: bool,
+        # feature_extraction: bool,
         image_classification: bool,
         image_comparison: bool,
         client_side_id: str = None,
@@ -52,7 +52,7 @@ def upload_photo(
         'x-blur': blur,
         'x-colors': colors,
         'x-face-recognition': face_recognition,
-        'x-feature-extraction': feature_extraction,
+        # 'x-feature-extraction': feature_extraction,
         'x-image-classification': image_classification,
         'x-image-comparison': image_comparison
     }
@@ -78,7 +78,7 @@ def request_with_headers_and_photo(url: str, request_type: str, heads: Union[Dic
         print(f"Caught error: {e}")
 
 
-def preprocess_image(headers, file_path, file_name, max_size=400 * 1024, max_dimension=512):
+def preprocess_image(headers, file_path, file_name, max_size=400 * 1024, max_dimension=2048):
     """
     Extract metadata from an image and resize it in a single operation
     Limits both dimensions to max_dimension while maintaining aspect ratio
@@ -159,6 +159,8 @@ def preprocess_image(headers, file_path, file_name, max_size=400 * 1024, max_dim
 
                 # Update metadata with new dimensions
                 headers_copy['x-resized-dimensions'] = f"{new_width}x{new_height}"
+            else:
+                img_resized = img
             with BytesIO() as buffer:
                 img_resized.save(buffer, format=img_format)
                 buffer.seek(0)
@@ -174,6 +176,7 @@ def preprocess_image(headers, file_path, file_name, max_size=400 * 1024, max_dim
             return result_json, headers_copy
 
     except Exception as e:
+        logger.error(f"caught error in preprocessing: {e}")
         return {'error': str(e)}, None
 
 
