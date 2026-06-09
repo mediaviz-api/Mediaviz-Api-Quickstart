@@ -25,6 +25,7 @@ if __name__ == '__main__':
     face_recognition = 'True'
     image_classification = 'True'
     image_comparison = 'True'
+    ocr = 'True'
     permitted_file_types = [
         '.jpg',
         '.jpeg',
@@ -49,6 +50,7 @@ if __name__ == '__main__':
                 # feature_extraction,
                 image_classification,
                 image_comparison,
+                ocr,
                 None,
                 token=token
             )
