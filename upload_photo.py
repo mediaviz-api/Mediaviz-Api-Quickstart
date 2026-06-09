@@ -34,6 +34,7 @@ def upload_photo(
         # feature_extraction: bool,
         image_classification: bool,
         image_comparison: bool,
+        ocr: bool,
         client_side_id: str = None,
         token: str = None
 ):
@@ -54,7 +55,8 @@ def upload_photo(
         'x-face-recognition': face_recognition,
         # 'x-feature-extraction': feature_extraction,
         'x-image-classification': image_classification,
-        'x-image-comparison': image_comparison
+        'x-image-comparison': image_comparison,
+        'x-ocr': ocr
     }
     img_json, headers = preprocess_image(headers_initial, file_path, file_name)
     print(f"headers: {headers}")
@@ -78,7 +80,7 @@ def request_with_headers_and_photo(url: str, request_type: str, heads: Union[Dic
         print(f"Caught error: {e}")
 
 
-def preprocess_image(headers, file_path, file_name, max_size=400 * 1024, max_dimension=2048):
+def preprocess_image(headers, file_path, file_name, max_size=400 * 1024, max_dimension=1536):
     """
     Extract metadata from an image and resize it in a single operation
     Limits both dimensions to max_dimension while maintaining aspect ratio
